@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abdullah Waseem — Energy Analyst &amp; Software Engineer</title>
-  <meta name="description" content="Abdullah Waseem — software engineer turned energy analyst at the Ontario Energy Board. Grid data, DER policy, and the software behind Ontario's energy transition.">
+  <title>Abdullah Waseem, Energy Analyst and Software Engineer</title>
+  <meta name="description" content="Abdullah Waseem is a software engineer turned energy analyst at the Ontario Energy Board. Grid data, DER policy and the software behind Ontario's energy transition.">
   <meta name="author" content="Abdullah Waseem">
-  <meta property="og:title" content="Abdullah Waseem — Energy Analyst &amp; Software Engineer">
+  <meta name="theme-color" content="#191919">
+  <meta property="og:title" content="Abdullah Waseem, Energy Analyst and Software Engineer">
   <meta property="og:description" content="Turning Ontario's grid data into decisions at the Ontario Energy Board.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abdullahwaseem.com/">
@@ -14,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 
@@ -36,253 +37,269 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#about">Skip to content</a>
+  <a class="skip-link" href="#work">Skip to content</a>
 
-  <!-- 12-column grid overlay — press "g" to toggle -->
-  <div class="grid-overlay" aria-hidden="true">
-    <div class="grid-overlay__inner">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-  </div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
 
-  <!-- Left progress rail (desktop) -->
-  <div class="rail" aria-hidden="true"><span class="rail__marker" id="railMarker"></span></div>
-
-  <header class="topbar">
-    <a class="topbar__mark" href="#top" aria-label="Back to top">AW<span class="topbar__dot">.</span></a>
-    <nav class="topbar__nav" aria-label="Section navigation">
-      <a class="nav-link" href="#about"><span class="num">01</span> About</a>
-      <a class="nav-link" href="#experience"><span class="num">02</span> Experience</a>
-      <a class="nav-link" href="#projects"><span class="num">03</span> Projects</a>
-      <a class="nav-link" href="#skills"><span class="num">04</span> Skills</a>
-      <a class="nav-link" href="#education"><span class="num">05</span> Education</a>
-      <a class="nav-link" href="#contact"><span class="num">06</span> Contact</a>
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Abdullah Waseem, back to top">Abdullah Waseem</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
     </nav>
+    <a class="btn btn--light nav__cta" href="#contact"><span>Let&rsquo;s talk</span></a>
+    <button class="nav__toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">
+      <span class="sr-only">Menu</span>
+      <span class="nav__toggle-bar"></span>
+      <span class="nav__toggle-bar"></span>
+    </button>
   </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="menu__foot">Ontario, Canada</p>
+  </div>
 
   <main id="top">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-label="Introduction">
-      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="container hero__grid">
-        <p class="hero__kicker mono reveal" style="--d:0">Portfolio — Ontario, Canada</p>
-        <h1 class="hero__title">
-          <span class="line"><span class="line-inner">Abdullah</span></span>
-          <span class="line"><span class="line-inner">Waseem<span class="accent">.</span></span></span>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="hero__title" aria-label="Software engineer turned energy analyst.">
+          <span class="line"><span>Software engineer</span></span>
+          <span class="line"><span>turned energy</span></span>
+          <span class="line"><span>analyst.</span></span>
         </h1>
-        <p class="hero__tagline reveal" style="--d:3">Software engineer by training. Energy analyst by trade. I&nbsp;turn Ontario&rsquo;s grid data into decisions at the Ontario Energy Board.</p>
-      </div>
-      <div class="hero__foot container mono">
-        <a class="hero__scroll" href="#about">Scroll &darr; 01 — About</a>
-        <span class="hero__orgs">OEB / Hydro One / OPG</span>
-      </div>
-    </section>
-
-    <!-- ============ 01 ABOUT ============ -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-rule" aria-hidden="true"></span>
-          <h2 class="section-marker mono">01 / About</h2>
+        <div class="hero__meta">
+          <p class="hero__place fade">Based in Ontario, Canada</p>
+          <p class="hero__intro fade">I work at the Ontario Energy Board, where I turn grid data into policy that shapes how Ontario&rsquo;s utilities grow.</p>
         </div>
-        <div class="about__grid">
-          <aside class="about__facts">
-            <p class="mono facts-label">Profile</p>
-            <dl class="facts mono">
-              <div class="facts__row"><dt>Location</dt><dd>Ontario, Canada</dd></div>
-              <div class="facts__row"><dt>Role</dt><dd>Analyst, Distribution Sector Evolution</dd></div>
-              <div class="facts__row"><dt>Employer</dt><dd>Ontario Energy Board</dd></div>
-              <div class="facts__row"><dt>Sector</dt><dd>Energy regulation &times; software</dd></div>
-            </dl>
-          </aside>
-          <div class="about__body">
-            <p class="about__lede reveal" style="--d:0"><span class="lede-square" aria-hidden="true"></span>Where software meets the power system.</p>
-            <p class="reveal" style="--d:1">I&rsquo;m a software engineer by training and an energy analyst by trade. After a BEng in Software Engineering at Ontario Tech University, I followed the code into the power system — through Hydro One and Ontario Power Generation — and landed at the Ontario Energy Board, where I work at the intersection of regulation, data and Ontario&rsquo;s energy transition.</p>
-            <blockquote class="pullquote reveal" style="--d:2">
-              <p>&ldquo;The grid is the most interesting distributed system I&rsquo;ve ever worked on.&rdquo;</p>
-            </blockquote>
+      </div>
+      <div class="hero__media wrap">
+        <div class="reel" id="reel">
+          <canvas class="reel__canvas" id="reelCanvas" aria-hidden="true"></canvas>
+          <div class="reel__caption">
+            <span>Ontario grid, live sketch</span>
+            <span id="reelTime">00:00</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 02 EXPERIENCE ============ -->
-    <section id="experience" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-rule" aria-hidden="true"></span>
-          <h2 class="section-marker mono">02 / Experience</h2>
+    <!-- Statement -->
+    <section class="statement wrap" aria-label="Introduction">
+      <p class="statement__text" data-words>I write code, read regulations and spend my days between the two. The power grid is the most interesting distributed system I have ever worked on, and I want to help it change faster.</p>
+    </section>
+
+    <!-- Work -->
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="head__title">Selected work<sup>05</sup></h2>
+          <p class="head__note">Side projects I built on my own time. Each one opens on GitHub.</p>
         </div>
-        <ol class="xp-list">
-          <li class="xp-row xp-row--current">
-            <span class="xp-seg" aria-hidden="true"></span><span class="xp-node" aria-hidden="true"></span>
-            <p class="xp-date mono">2026 — Now</p>
-            <h3 class="xp-role">Analyst, Distribution Sector Evolution<span class="xp-org"> — Ontario Energy Board</span></h3>
-            <div class="xp-detail">
-              <p>Policy analysis for how Ontario&rsquo;s electricity distributors evolve.</p>
-              <p class="xp-tags mono">Policy &middot; DSO</p>
+
+        <div class="work__grid">
+          <a class="card card--wide" href="https://github.com/abdullahwaseem01/PulsePoint" target="_blank" rel="noopener noreferrer">
+            <div class="card__media" style="--tone:#C9D6FF">
+              <svg class="art art--pulse" viewBox="0 0 400 300" aria-hidden="true">
+                <circle cx="200" cy="150" r="22"/><circle cx="200" cy="150" r="54"/><circle cx="200" cy="150" r="88"/><circle cx="200" cy="150" r="124"/><circle cx="200" cy="150" r="162"/>
+                <circle class="fill" cx="200" cy="150" r="8"/>
+              </svg>
             </div>
+            <div class="card__info">
+              <h3 class="card__name">PulsePoint</h3>
+              <p class="card__tags">JavaScript, Distributed systems</p>
+            </div>
+            <p class="card__desc">Distributed video surveillance that stays simple and secure.</p>
+          </a>
+
+          <a class="card card--narrow card--drop" href="https://github.com/abdullahwaseem01/Velocity" target="_blank" rel="noopener noreferrer">
+            <div class="card__media" style="--tone:#E8573A">
+              <svg class="art art--speed" viewBox="0 0 300 380" aria-hidden="true">
+                <line x1="-20" y1="60" x2="240" y2="60"/><line x1="-20" y1="110" x2="300" y2="110"/><line x1="-20" y1="160" x2="200" y2="160"/>
+                <line x1="-20" y1="210" x2="320" y2="210"/><line x1="-20" y1="260" x2="260" y2="260"/><line x1="-20" y1="310" x2="180" y2="310"/>
+              </svg>
+            </div>
+            <div class="card__info">
+              <h3 class="card__name">Velocity</h3>
+              <p class="card__tags">Java, Android</p>
+            </div>
+            <p class="card__desc">A native Android marketplace for buying and selling cars.</p>
+          </a>
+
+          <a class="card card--narrow" href="https://github.com/abdullahwaseem01/Real-Time-Chat-Application" target="_blank" rel="noopener noreferrer">
+            <div class="card__media" style="--tone:#E2E0DC">
+              <svg class="art art--chat" viewBox="0 0 300 380" aria-hidden="true">
+                <rect x="40" y="90" width="170" height="70" rx="35"/>
+                <rect class="fill" x="90" y="180" width="170" height="70" rx="35"/>
+                <rect x="40" y="270" width="120" height="70" rx="35"/>
+              </svg>
+            </div>
+            <div class="card__info">
+              <h3 class="card__name">Real Time Chat</h3>
+              <p class="card__tags">Vue, WebSockets</p>
+            </div>
+            <p class="card__desc">Chat rooms that connect people anywhere, instantly.</p>
+          </a>
+
+          <a class="card card--wide card--drop" href="https://github.com/abdullahwaseem01/friendster-api" target="_blank" rel="noopener noreferrer">
+            <div class="card__media" style="--tone:#2E3B30">
+              <svg class="art art--nodes art--on-dark" viewBox="0 0 400 300" aria-hidden="true">
+                <path d="M80 80 L200 60 L320 100 L280 220 L150 240 L80 80 L280 220 M200 60 L150 240 M320 100 L150 240"/>
+                <circle cx="80" cy="80" r="9"/><circle cx="200" cy="60" r="9"/><circle cx="320" cy="100" r="9"/><circle cx="280" cy="220" r="9"/><circle cx="150" cy="240" r="9"/>
+              </svg>
+            </div>
+            <div class="card__info">
+              <h3 class="card__name">Friendster API</h3>
+              <p class="card__tags">Node, REST</p>
+            </div>
+            <p class="card__desc">A REST API for accounts, permissions and content.</p>
+          </a>
+
+          <a class="card card--full" href="https://github.com/abdullahwaseem01/MNIST-Database-CBIR" target="_blank" rel="noopener noreferrer">
+            <div class="card__media card__media--banner" style="--tone:#F2C94C">
+              <div class="art art--digits" id="digits" aria-hidden="true"></div>
+            </div>
+            <div class="card__info">
+              <h3 class="card__name">MNIST Image Search</h3>
+              <p class="card__tags">Python, Machine learning</p>
+            </div>
+            <p class="card__desc">Content based image retrieval over the MNIST handwritten digits.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-label="Organizations I have worked with: Ontario Energy Board, Hydro One, Ontario Power Generation">
+      <div class="marquee__track" aria-hidden="true">
+        <span>Ontario Energy Board</span><i></i><span>Hydro One</span><i></i><span>Ontario Power Generation</span><i></i>
+        <span>Ontario Energy Board</span><i></i><span>Hydro One</span><i></i><span>Ontario Power Generation</span><i></i>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="about__top">
+          <h2 class="about__title">Where software meets the power system.</h2>
+          <div class="about__body">
+            <p>I studied Software Engineering at Ontario Tech University. Then I followed the code into the power system, first at Ontario Power Generation, then Hydro One.</p>
+            <p>Now I work at the Ontario Energy Board on regulation, data and the energy transition. I bring an engineer&rsquo;s habits to policy work. Test the idea. Measure the result. Write it plainly.</p>
+          </div>
+        </div>
+
+        <div class="skills">
+          <div class="skills__col">
+            <h3>Engineering</h3>
+            <ul>
+              <li>Python</li><li>JavaScript, Node and React</li><li>Java</li><li>SQL</li>
+              <li>Docker and Kubernetes</li><li>GitLab CI/CD</li><li>TensorFlow and Keras</li>
+            </ul>
+          </div>
+          <div class="skills__col">
+            <h3>Data and grid</h3>
+            <ul>
+              <li>Power BI and DAX</li><li>Solar and wind forecasting</li><li>OT and SCADA</li>
+              <li>IoT systems</li><li>GIS and capacity mapping</li><li>Statistical analysis</li>
+            </ul>
+          </div>
+          <div class="skills__col">
+            <h3>Policy and people</h3>
+            <ul>
+              <li>Regulatory analysis</li><li>Policy writing</li><li>Stakeholder engagement</li>
+              <li>Public consultations</li><li>Project management</li><li>Technical writing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="experience" id="experience">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="head__title">Experience</h2>
+          <p class="head__note">Four roles across three of Ontario&rsquo;s energy organizations.</p>
+        </div>
+
+        <ol class="rows">
+          <li class="row">
+            <span class="row__year">2026 to now</span>
+            <span class="row__role">Analyst, Distribution Sector Evolution</span>
+            <span class="row__org">Ontario Energy Board</span>
+            <p class="row__desc">Policy analysis for how Ontario&rsquo;s electricity distributors evolve.</p>
           </li>
-          <li class="xp-row">
-            <span class="xp-seg" aria-hidden="true"></span><span class="xp-node" aria-hidden="true"></span>
-            <p class="xp-date mono">2024 — 2026</p>
-            <h3 class="xp-role">Analyst, Distribution Policy &amp; Compliance<span class="xp-org"> — Ontario Energy Board</span></h3>
-            <div class="xp-detail">
-              <p>Grid capacity data, DER connection policy and reliability standards.</p>
-              <p class="xp-tags mono">Policy &middot; Data &middot; DER</p>
-            </div>
+          <li class="row">
+            <span class="row__year">2024 to 2026</span>
+            <span class="row__role">Analyst, Distribution Policy and Compliance</span>
+            <span class="row__org">Ontario Energy Board</span>
+            <p class="row__desc">Grid capacity data, DER connection policy and reliability standards.</p>
           </li>
-          <li class="xp-row">
-            <span class="xp-seg" aria-hidden="true"></span><span class="xp-node" aria-hidden="true"></span>
-            <p class="xp-date mono">2023 — 2024</p>
-            <h3 class="xp-role">Operations Technology Engineer<span class="xp-org"> — Hydro One</span></h3>
-            <div class="xp-detail">
-              <p>OT/SCADA systems, CI/CD pipelines and ML generation forecasting.</p>
-              <p class="xp-tags mono">OT/SCADA &middot; DevOps</p>
-            </div>
+          <li class="row">
+            <span class="row__year">2023 to 2024</span>
+            <span class="row__role">Operations Technology Engineer</span>
+            <span class="row__org">Hydro One</span>
+            <p class="row__desc">OT and SCADA systems, CI/CD pipelines and machine learning forecasts for generation.</p>
           </li>
-          <li class="xp-row">
-            <span class="xp-seg" aria-hidden="true"></span><span class="xp-node" aria-hidden="true"></span>
-            <p class="xp-date mono">2023</p>
-            <h3 class="xp-role">Operations &amp; Maintenance Strategies Analyst<span class="xp-org"> — Ontario Power Generation</span></h3>
-            <div class="xp-detail">
-              <p>Power BI analytics for nuclear maintenance strategies.</p>
-              <p class="xp-tags mono">Analytics &middot; Power BI</p>
-            </div>
+          <li class="row">
+            <span class="row__year">2023</span>
+            <span class="row__role">Operations and Maintenance Strategies Analyst</span>
+            <span class="row__org">Ontario Power Generation</span>
+            <p class="row__desc">Power BI analytics for nuclear maintenance strategy.</p>
           </li>
         </ol>
-      </div>
-    </section>
 
-    <!-- ============ 03 PROJECTS ============ -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-rule" aria-hidden="true"></span>
-          <h2 class="section-marker mono">03 / Projects</h2>
-        </div>
-        <p class="section-sub">Off the clock, on GitHub.</p>
-
-        <div class="proj-grid">
-          <a class="cell" href="https://github.com/abdullahwaseem01/PulsePoint" target="_blank" rel="noopener noreferrer">
-            <span class="cell__index mono">P.01</span>
-            <h3 class="cell__name">PulsePoint</h3>
-            <p class="cell__desc">Distributed video surveillance — modern, user-friendly and secure.</p>
-            <p class="cell__meta mono"><span>JavaScript &middot; Distributed</span><span class="cell__go">&rarr; GitHub</span></p>
-          </a>
-          <a class="cell" href="https://github.com/abdullahwaseem01/Velocity" target="_blank" rel="noopener noreferrer">
-            <span class="cell__index mono">P.02</span>
-            <h3 class="cell__name">Velocity</h3>
-            <p class="cell__desc">A car-marketplace mobile application, built native for Android.</p>
-            <p class="cell__meta mono"><span>Java &middot; Android</span><span class="cell__go">&rarr; GitHub</span></p>
-          </a>
-          <a class="cell" href="https://github.com/abdullahwaseem01/Real-Time-Chat-Application" target="_blank" rel="noopener noreferrer">
-            <span class="cell__index mono">P.03</span>
-            <h3 class="cell__name">Real-Time Chat</h3>
-            <p class="cell__desc">Rooms-based chat connecting users around the world in real time.</p>
-            <p class="cell__meta mono"><span>Vue &middot; WebSockets</span><span class="cell__go">&rarr; GitHub</span></p>
-          </a>
-          <a class="cell" href="https://github.com/abdullahwaseem01/friendster-api" target="_blank" rel="noopener noreferrer">
-            <span class="cell__index mono">P.04</span>
-            <h3 class="cell__name">friendster-api</h3>
-            <p class="cell__desc">REST API for user accounts, permissions and content management.</p>
-            <p class="cell__meta mono"><span>Node &middot; REST</span><span class="cell__go">&rarr; GitHub</span></p>
-          </a>
-          <a class="cell" href="https://github.com/abdullahwaseem01/MNIST-Database-CBIR" target="_blank" rel="noopener noreferrer">
-            <span class="cell__index mono">P.05</span>
-            <h3 class="cell__name">MNIST CBIR</h3>
-            <p class="cell__desc">Content-based image retrieval over the MNIST database.</p>
-            <p class="cell__meta mono"><span>Python &middot; ML</span><span class="cell__go">&rarr; GitHub</span></p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 04 SKILLS ============ -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-rule" aria-hidden="true"></span>
-          <h2 class="section-marker mono">04 / Skills</h2>
-        </div>
-        <div class="skills__grid">
-          <div class="skill-col">
-            <h3 class="skill-col__head mono">Engineering</h3>
-            <ul class="skill-rows">
-              <li class="skill-row"><span class="skill-name">Python</span><span class="skill-note mono">ML &middot; automation</span></li>
-              <li class="skill-row"><span class="skill-name">JavaScript / Node / React</span><span class="skill-note mono">APIs + interfaces</span></li>
-              <li class="skill-row"><span class="skill-name">Java</span><span class="skill-note mono">Android + enterprise</span></li>
-              <li class="skill-row"><span class="skill-name">SQL</span><span class="skill-note mono">MySQL &middot; Oracle</span></li>
-              <li class="skill-row"><span class="skill-name">Docker / Kubernetes</span><span class="skill-note mono">shipping software</span></li>
-              <li class="skill-row"><span class="skill-name">GitLab CI/CD</span><span class="skill-note mono">grid-grade DevOps</span></li>
-              <li class="skill-row"><span class="skill-name">TensorFlow / Keras</span><span class="skill-note mono">applied ML</span></li>
-            </ul>
-          </div>
-          <div class="skill-col">
-            <h3 class="skill-col__head mono">Data &amp; Grid</h3>
-            <ul class="skill-rows">
-              <li class="skill-row"><span class="skill-name">Power BI / DAX</span><span class="skill-note mono">executive dashboards</span></li>
-              <li class="skill-row"><span class="skill-name">ML forecasting</span><span class="skill-note mono">solar + wind</span></li>
-              <li class="skill-row"><span class="skill-name">OT / SCADA</span><span class="skill-note mono">real-time operations</span></li>
-              <li class="skill-row"><span class="skill-name">IoT systems</span><span class="skill-note mono">degree specialization</span></li>
-              <li class="skill-row"><span class="skill-name">GIS / capacity mapping</span><span class="skill-note mono">CCIM</span></li>
-              <li class="skill-row"><span class="skill-name">Statistical analysis</span><span class="skill-note mono">research-grade rigour</span></li>
-            </ul>
-          </div>
-          <div class="skill-col">
-            <h3 class="skill-col__head mono">Policy &amp; People</h3>
-            <ul class="skill-rows">
-              <li class="skill-row"><span class="skill-name">Regulatory analysis</span><span class="skill-note mono">codes + frameworks</span></li>
-              <li class="skill-row"><span class="skill-name">Policy writing</span><span class="skill-note mono">amendments that ship</span></li>
-              <li class="skill-row"><span class="skill-name">Stakeholder engagement</span><span class="skill-note mono">50+ distributors</span></li>
-              <li class="skill-row"><span class="skill-name">Public consultations</span><span class="skill-note mono">working groups</span></li>
-              <li class="skill-row"><span class="skill-name">Project management</span><span class="skill-note mono">multi-year initiatives</span></li>
-              <li class="skill-row"><span class="skill-name">Technical writing</span><span class="skill-note mono">plain-language first</span></li>
-            </ul>
+        <div class="edu">
+          <h3 class="edu__label">Education</h3>
+          <div class="edu__body">
+            <p class="edu__degree">BEng, Software Engineering, Internet of Things specialization</p>
+            <p class="edu__school">Ontario Tech University, Oshawa</p>
+            <p class="edu__note">Capstone project on autonomous valet parking, using computer vision and mapping to park cars without a driver.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 05 EDUCATION ============ -->
-    <section id="education" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-rule" aria-hidden="true"></span>
-          <h2 class="section-marker mono">05 / Education</h2>
-        </div>
-        <div class="edu-row">
-          <p class="edu-row__where mono">Oshawa, ON</p>
-          <div class="edu-row__what">
-            <h3>BEng, Software Engineering — Internet of Things specialization</h3>
-            <p class="edu-row__school">Ontario Tech University</p>
-          </div>
-          <p class="edu-row__note">Capstone: Autonomous Valet Parking — computer vision and mapping for driverless parking.</p>
-        </div>
-      </div>
-    </section>
+    <!-- Contact -->
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <p class="footer__lead">Have a project, a question or a grid problem?</p>
+        <a class="footer__cta" href="mailto:abdullahwaseem4198@gmail.com">
+          <span class="footer__cta-text">Let&rsquo;s talk</span>
+          <span class="footer__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg>
+          </span>
+        </a>
 
-    <!-- ============ 06 CONTACT (ink footer) ============ -->
-    <footer id="contact" class="section section--ink footer">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-rule" aria-hidden="true"></span>
-          <h2 class="section-marker mono">06 / Contact</h2>
+        <div class="footer__grid">
+          <div>
+            <h3>Email</h3>
+            <a href="mailto:abdullahwaseem4198@gmail.com">abdullahwaseem4198@gmail.com</a>
+          </div>
+          <div>
+            <h3>Elsewhere</h3>
+            <a href="https://www.linkedin.com/in/abdullahwaseem01/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/abdullahwaseem01" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <div>
+            <h3>Local time</h3>
+            <p>Toronto, <time id="clock">00:00</time></p>
+          </div>
+          <div class="footer__top">
+            <a href="#top">Back to top</a>
+          </div>
         </div>
-        <p class="footer__headline">Let&rsquo;s talk grids, data, or both.</p>
-        <ul class="footer__links mono">
-          <li>Email <a href="mailto:abdullahwaseem4198@gmail.com">&rarr; abdullahwaseem4198@gmail.com</a></li>
-          <li>LinkedIn <a href="https://www.linkedin.com/in/abdullahwaseem01/" target="_blank" rel="noopener noreferrer">&rarr; /in/abdullahwaseem01</a></li>
-          <li>GitHub <a href="https://github.com/abdullahwaseem01" target="_blank" rel="noopener noreferrer">&rarr; /abdullahwaseem01</a></li>
-        </ul>
-        <div class="footer__bar mono">
-          <span>&copy; 2026 Abdullah Waseem — Ontario, Canada</span>
-          <span>Set in Archivo, Inter &amp; IBM Plex Mono &middot; built by hand — HTML / CSS / JS, no frameworks</span>
-          <span class="footer__clock"><time id="clock">00:00:00</time><span class="footer__square" aria-hidden="true"></span></span>
-        </div>
-        <a class="footer__top mono" href="#top">&uarr; Top / 00</a>
+
+        <p class="footer__word" aria-hidden="true">Abdullah Waseem</p>
+        <p class="footer__legal">&copy; 2026 Abdullah Waseem. Built by hand with HTML, CSS and JavaScript.</p>
       </div>
     </footer>
 
