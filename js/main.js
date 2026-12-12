@@ -346,4 +346,34 @@
     window.addEventListener('resize', () => { buildMap(); if (reduce) drawMap(performance.now()); });
     requestAnimationFrame(drawMap);
   }
+
+  /* Reliability targets: SAIFI and SAIDI improvement targets per distributor, by peer group */
+  const targets = document.getElementById('targets');
+  if (targets) {
+    const GROUPS = [
+      [[0.25, 0], [0, 0.5], [0.25, 0]],
+      [[0, 0.25], [1, 0.25], [0.5, 0]],
+      [[0, 0], [0, 0], [1.5, 2], [0, 0], [2, 1], [0.5, 0.5], [0, 0], [0.25, 0.25], [0, 1.5]],
+      [[0.25, 1.5]],
+      [[0, 0], [1.5, 0.25], [0.25, 0.25], [0.5, 0.5], [0.25, 0], [0, 0], [0, 1], [0, 0]],
+      [[0, 0], [0.25, 0.25], [0, 0], [0, 0], [1.5, 1.5], [2, 2], [0, 0.25]],
+      [[0, 0], [0.25, 2], [0, 1], [0.25, 1]],
+      [[1, 0.5], [0, 0], [0, 0.25], [0.5, 0]],
+      [[0, 0], [0, 0], [0, 0], [2, 2], [0, 0], [0.25, 0.25], [0.25, 2]],
+      [[0, 0], [0, 0], [0.25, 0.25], [0, 0], [0, 0.25], [0.5, 0.5], [0.25, 0.25]]
+    ];
+    GROUPS.forEach((group) => {
+      const g = document.createElement('div');
+      g.className = 'tgroup';
+      group.forEach(([saifi, saidi]) => {
+        [['tbar tbar--saifi', saifi], ['tbar', saidi]].forEach(([cls, v]) => {
+          const bar = document.createElement('span');
+          bar.className = cls;
+          bar.style.height = `${8 + (v / 2) * 92}%`;
+          g.appendChild(bar);
+        });
+      });
+      targets.appendChild(g);
+    });
+  }
 })();
