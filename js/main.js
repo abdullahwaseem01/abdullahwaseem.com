@@ -365,6 +365,7 @@
     GROUPS.forEach((group) => {
       const g = document.createElement('div');
       g.className = 'tgroup';
+      g.style.setProperty('--n', group.length);
       group.forEach(([saifi, saidi]) => {
         [['tbar tbar--saifi', saifi], ['tbar', saidi]].forEach(([cls, v]) => {
           const bar = document.createElement('span');
