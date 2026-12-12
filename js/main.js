@@ -23,7 +23,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
 
   /* Reveal on scroll */
-  const revealTargets = document.querySelectorAll('.card, .case__body, .case__facts, .case__uses, .row, .edu, .about__top, .skills__col, .head, .footer__grid');
+  const revealTargets = document.querySelectorAll('.card, .row, .edu, .about__top, .skills__col, .head, .footer__grid');
   revealTargets.forEach((el) => el.setAttribute('data-reveal', ''));
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
