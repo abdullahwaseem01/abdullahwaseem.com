@@ -23,7 +23,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
 
   /* Reveal on scroll */
-  const revealTargets = document.querySelectorAll('.card, .row, .edu, .about__top, .skills__col, .head, .footer__grid');
+  const revealTargets = document.querySelectorAll('.card, .case__body, .case__facts, .case__uses, .row, .edu, .about__top, .skills__col, .head, .footer__grid');
   revealTargets.forEach((el) => el.setAttribute('data-reveal', ''));
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
@@ -94,8 +94,12 @@
       cursor.classList.add('is-on');
     });
     document.addEventListener('mouseleave', () => cursor.classList.remove('is-on'));
-    document.querySelectorAll('.card').forEach((card) => {
-      card.addEventListener('mouseenter', () => cursor.classList.add('is-view'));
+    const label = cursor.querySelector('.cursor__label');
+    document.querySelectorAll('.card, [data-cursor]').forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        label.textContent = card.dataset.cursor || 'View';
+        cursor.classList.add('is-view');
+      });
       card.addEventListener('mouseleave', () => cursor.classList.remove('is-view'));
     });
     const follow = () => {
@@ -260,5 +264,86 @@
     build();
     window.addEventListener('resize', () => { build(); if (reduce) frame(performance.now()); });
     requestAnimationFrame(frame);
+  }
+
+  /* CCIM sketch: a dot map of Ontario coloured by available capacity */
+  const map = document.getElementById('mapCanvas');
+  if (map) {
+    const mctx = map.getContext('2d');
+    /* Rough outline from longitude and latitude, x squeezed for map scale */
+    const ONTARIO = [
+      [0.050, 0.49], [0.050, 0.27], [0.311, 0.00], [0.599, 0.11], [0.680, 0.37], [0.725, 0.33],
+      [0.725, 0.62], [0.887, 0.76], [0.950, 0.78], [0.851, 0.84], [0.725, 0.85], [0.707, 0.87],
+      [0.743, 0.91], [0.662, 0.93], [0.617, 1.00], [0.590, 0.98], [0.599, 0.91], [0.626, 0.77],
+      [0.689, 0.82], [0.698, 0.76], [0.608, 0.71], [0.518, 0.68], [0.491, 0.59], [0.428, 0.54],
+      [0.338, 0.52], [0.302, 0.56], [0.284, 0.59], [0.122, 0.55]
+    ];
+    const inside = (x, y) => {
+      let hit = false;
+      for (let i = 0, j = ONTARIO.length - 1; i < ONTARIO.length; j = i++) {
+        const [xi, yi] = ONTARIO[i], [xj, yj] = ONTARIO[j];
+        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+      }
+      return hit;
+    };
+    const COLORS = ['232,87,58', '242,201,76', '126,224,129'];
+    let mw = 0, mh = 0, dots = [], mouse = { x: -999, y: -999 };
+    let mseed = 11;
+    const mrand = () => { mseed = (mseed * 16807) % 2147483647; return (mseed - 1) / 2147483646; };
+
+    const buildMap = () => {
+      mseed = 11;
+      const rect = map.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      mw = rect.width; mh = rect.height;
+      map.width = mw * ratio; map.height = mh * ratio;
+      mctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const size = Math.min(mw * 0.9, mh * 0.86);
+      const ox = (mw - size) / 2, oy = (mh - size) / 2 - mh * 0.03;
+      const step = Math.max(size / 70, 5);
+      dots = [];
+      for (let y = 0; y < size; y += step) {
+        for (let x = 0; x < size; x += step) {
+          const nx = x / size, ny = y / size;
+          if (!inside(nx, ny)) continue;
+          const south = ny > 0.66 && nx > 0.5;
+          if (!south && mrand() < 0.72) continue;
+          const wave = Math.sin(nx * 9) + Math.cos(ny * 11) + Math.sin((nx + ny) * 6);
+          const score = wave + (mrand() - 0.5) * 1.6;
+          const level = score > 0.6 ? 2 : score > -0.6 ? 1 : 0;
+          dots.push({ x: ox + x, y: oy + y, level, r: south ? step * 0.28 : step * 0.22, phase: mrand() * 6.28 });
+        }
+      }
+    };
+
+    map.parentElement.addEventListener('mousemove', (e) => {
+      const r = map.getBoundingClientRect();
+      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    map.parentElement.addEventListener('mouseleave', () => { mouse = { x: -999, y: -999 }; });
+
+    let visible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(map);
+    }
+
+    const drawMap = (now) => {
+      if (visible) {
+        const t = now / 1000;
+        mctx.clearRect(0, 0, mw, mh);
+        dots.forEach((d) => {
+          const near = Math.max(0, 1 - Math.hypot(d.x - mouse.x, d.y - mouse.y) / 120);
+          const a = reduce ? 0.9 : 0.55 + 0.35 * Math.sin(t * 1.2 + d.phase) + near * 0.4;
+          mctx.fillStyle = `rgba(${COLORS[d.level]},${Math.min(a, 1).toFixed(3)})`;
+          mctx.beginPath();
+          mctx.arc(d.x, d.y, d.r * (1 + near * 1.2), 0, Math.PI * 2);
+          mctx.fill();
+        });
+      }
+      if (!reduce) requestAnimationFrame(drawMap);
+    };
+    buildMap();
+    window.addEventListener('resize', () => { buildMap(); if (reduce) drawMap(performance.now()); });
+    requestAnimationFrame(drawMap);
   }
 })();

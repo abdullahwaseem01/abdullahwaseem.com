@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abdullah Waseem, Energy Analyst and Software Engineer</title>
-  <meta name="description" content="Abdullah Waseem is a software engineer turned energy analyst at the Ontario Energy Board. Grid data, DER policy and the software behind Ontario's energy transition.">
+  <meta name="description" content="Abdullah Waseem is a software engineer turned energy analyst at the Ontario Energy Board. He worked on the Centralized Capacity Information Map, grid capacity data and DER connection policy.">
   <meta name="author" content="Abdullah Waseem">
   <meta name="theme-color" content="#191919">
   <meta property="og:title" content="Abdullah Waseem, Energy Analyst and Software Engineer">
@@ -78,7 +78,7 @@
         </h1>
         <div class="hero__meta">
           <p class="hero__place fade">Based in Ontario, Canada</p>
-          <p class="hero__intro fade">I work at the Ontario Energy Board, where I turn grid data into policy that shapes how Ontario&rsquo;s utilities grow.</p>
+          <p class="hero__intro fade">I work at the Ontario Energy Board. I helped launch the Centralized Capacity Information Map, which shows where Ontario&rsquo;s grid has room to grow.</p>
         </div>
       </div>
       <div class="hero__media wrap">
@@ -101,79 +101,96 @@
     <section class="work" id="work">
       <div class="wrap">
         <div class="head">
-          <h2 class="head__title">Selected work<sup>05</sup></h2>
-          <p class="head__note">Side projects I built on my own time. Each one opens on GitHub.</p>
+          <h2 class="head__title">Work at the OEB</h2>
+          <p class="head__note">Public tools and policy I have helped build at the Ontario Energy Board.</p>
         </div>
+
+        <article class="case">
+          <a class="case__media" href="https://www.oeb.ca/ontarios-energy-sector/centralized-capacity-information-map" target="_blank" rel="noopener noreferrer" data-cursor="Open">
+            <canvas class="case__canvas" id="mapCanvas" aria-hidden="true"></canvas>
+            <ul class="case__legend" aria-hidden="true">
+              <li><i class="dot dot--high"></i>Capacity available</li>
+              <li><i class="dot dot--mid"></i>Limited</li>
+              <li><i class="dot dot--low"></i>Constrained</li>
+            </ul>
+            <span class="sr-only">Open the Centralized Capacity Information Map on oeb.ca</span>
+          </a>
+
+          <div class="case__body">
+            <div class="case__intro">
+              <h3 class="case__title">Centralized Capacity Information Map</h3>
+              <p class="case__lede">One map that shows where Ontario&rsquo;s distribution grid has room for new load and new energy resources.</p>
+            </div>
+            <div class="case__text">
+              <p>Before the CCIM, anyone planning a new business, housing development or solar project had to ask each utility for capacity information one by one. The data came in different formats, if it came at all.</p>
+              <p>The OEB required licensed distributors to report load capacity and DER hosting capacity in one standard format. The CCIM puts all of it on a single provincial map. Developers can screen sites early, compare locations and cut months of uncertainty from a project.</p>
+            </div>
+          </div>
+
+          <dl class="case__facts">
+            <div><dt>Launched</dt><dd>January 2026</dd></div>
+            <div><dt>Shows</dt><dd>Load capacity and DER hosting capacity</dd></div>
+            <div><dt>Covers</dt><dd>Licensed distributors across Ontario</dd></div>
+            <div><dt>Used for</dt><dd>Site screening for homes, business and infrastructure</dd></div>
+          </dl>
+
+          <div class="case__uses">
+            <div class="use">
+              <h4>Find capacity</h4>
+              <p>Spot areas with room on the grid for new businesses, housing and infrastructure.</p>
+            </div>
+            <div class="use">
+              <h4>Compare locations</h4>
+              <p>Weigh sites side by side before you commit to one.</p>
+            </div>
+            <div class="use">
+              <h4>Move faster</h4>
+              <p>Plan with consistent data and less guesswork, so projects connect sooner.</p>
+            </div>
+          </div>
+
+          <div class="case__links">
+            <a class="btn btn--light" href="https://www.oeb.ca/ontarios-energy-sector/centralized-capacity-information-map" target="_blank" rel="noopener noreferrer"><span>Visit the CCIM</span></a>
+            <a class="link" href="https://www.rds.oeb.ca/CMWebDrawer/Record/954304/File/document" target="_blank" rel="noopener noreferrer">OEB record 954304</a>
+            <a class="link" href="https://www.rds.oeb.ca/CMWebDrawer/Record/915670/File/document" target="_blank" rel="noopener noreferrer">OEB record 915670</a>
+            <a class="link" href="https://www.rds.oeb.ca/CMWebDrawer/Record/946474/File/document" target="_blank" rel="noopener noreferrer">OEB record 946474</a>
+          </div>
+        </article>
 
         <div class="work__grid">
-          <a class="card card--wide" href="https://github.com/abdullahwaseem01/PulsePoint" target="_blank" rel="noopener noreferrer">
-            <div class="card__media" style="--tone:#C9D6FF">
-              <svg class="art art--pulse" viewBox="0 0 400 300" aria-hidden="true">
-                <circle cx="200" cy="150" r="22"/><circle cx="200" cy="150" r="54"/><circle cx="200" cy="150" r="88"/><circle cx="200" cy="150" r="124"/><circle cx="200" cy="150" r="162"/>
-                <circle class="fill" cx="200" cy="150" r="8"/>
-              </svg>
-            </div>
-            <div class="card__info">
-              <h3 class="card__name">PulsePoint</h3>
-              <p class="card__tags">JavaScript, Distributed systems</p>
-            </div>
-            <p class="card__desc">Distributed video surveillance that stays simple and secure.</p>
-          </a>
-
-          <a class="card card--narrow card--drop" href="https://github.com/abdullahwaseem01/Velocity" target="_blank" rel="noopener noreferrer">
+          <a class="card card--wide" href="https://engagewithus.oeb.ca/derandevchargingconnections" target="_blank" rel="noopener noreferrer">
             <div class="card__media" style="--tone:#E8573A">
-              <svg class="art art--speed" viewBox="0 0 300 380" aria-hidden="true">
-                <line x1="-20" y1="60" x2="240" y2="60"/><line x1="-20" y1="110" x2="300" y2="110"/><line x1="-20" y1="160" x2="200" y2="160"/>
-                <line x1="-20" y1="210" x2="320" y2="210"/><line x1="-20" y1="260" x2="260" y2="260"/><line x1="-20" y1="310" x2="180" y2="310"/>
+              <svg class="art art--nodes" viewBox="0 0 400 300" aria-hidden="true">
+                <path d="M200 150 L90 70 M200 150 L320 80 M200 150 L330 220 M200 150 L80 230 M200 150 L200 40"/>
+                <circle class="fill" cx="200" cy="150" r="16"/>
+                <rect x="72" y="52" width="36" height="36" rx="4"/><rect x="302" y="62" width="36" height="36" rx="4"/>
+                <rect x="312" y="202" width="36" height="36" rx="4"/><rect x="62" y="212" width="36" height="36" rx="4"/>
+                <rect x="182" y="22" width="36" height="36" rx="4"/>
               </svg>
             </div>
             <div class="card__info">
-              <h3 class="card__name">Velocity</h3>
-              <p class="card__tags">Java, Android</p>
+              <h3 class="card__name">DER Connections Review</h3>
+              <p class="card__tags">Policy, Code amendments</p>
             </div>
-            <p class="card__desc">A native Android marketplace for buying and selling cars.</p>
+            <p class="card__desc">Updates to the Distribution System Code and DER connection procedures that make it simpler and more transparent to connect solar, storage and EV charging. The changes take effect May 1, 2026.</p>
           </a>
 
-          <a class="card card--narrow" href="https://github.com/abdullahwaseem01/Real-Time-Chat-Application" target="_blank" rel="noopener noreferrer">
-            <div class="card__media" style="--tone:#E2E0DC">
-              <svg class="art art--chat" viewBox="0 0 300 380" aria-hidden="true">
-                <rect x="40" y="90" width="170" height="70" rx="35"/>
-                <rect class="fill" x="90" y="180" width="170" height="70" rx="35"/>
-                <rect x="40" y="270" width="120" height="70" rx="35"/>
+          <a class="card card--narrow card--drop" href="https://engagewithus.oeb.ca/derandevchargingconnections" target="_blank" rel="noopener noreferrer">
+            <div class="card__media" style="--tone:#C9D6FF">
+              <svg class="art art--bars" viewBox="0 0 300 380" aria-hidden="true">
+                <rect x="40" y="220" width="40" height="120" rx="3"/><rect class="fill" x="100" y="160" width="40" height="180" rx="3"/>
+                <rect x="160" y="100" width="40" height="240" rx="3"/><rect class="fill" x="220" y="60" width="40" height="280" rx="3"/>
               </svg>
             </div>
             <div class="card__info">
-              <h3 class="card__name">Real Time Chat</h3>
-              <p class="card__tags">Vue, WebSockets</p>
+              <h3 class="card__name">Hosting capacity data</h3>
+              <p class="card__tags">Data standards</p>
             </div>
-            <p class="card__desc">Chat rooms that connect people anywhere, instantly.</p>
-          </a>
-
-          <a class="card card--wide card--drop" href="https://github.com/abdullahwaseem01/friendster-api" target="_blank" rel="noopener noreferrer">
-            <div class="card__media" style="--tone:#2E3B30">
-              <svg class="art art--nodes art--on-dark" viewBox="0 0 400 300" aria-hidden="true">
-                <path d="M80 80 L200 60 L320 100 L280 220 L150 240 L80 80 L280 220 M200 60 L150 240 M320 100 L150 240"/>
-                <circle cx="80" cy="80" r="9"/><circle cx="200" cy="60" r="9"/><circle cx="320" cy="100" r="9"/><circle cx="280" cy="220" r="9"/><circle cx="150" cy="240" r="9"/>
-              </svg>
-            </div>
-            <div class="card__info">
-              <h3 class="card__name">Friendster API</h3>
-              <p class="card__tags">Node, REST</p>
-            </div>
-            <p class="card__desc">A REST API for accounts, permissions and content.</p>
-          </a>
-
-          <a class="card card--full" href="https://github.com/abdullahwaseem01/MNIST-Database-CBIR" target="_blank" rel="noopener noreferrer">
-            <div class="card__media card__media--banner" style="--tone:#F2C94C">
-              <div class="art art--digits" id="digits" aria-hidden="true"></div>
-            </div>
-            <div class="card__info">
-              <h3 class="card__name">MNIST Image Search</h3>
-              <p class="card__tags">Python, Machine learning</p>
-            </div>
-            <p class="card__desc">Content based image retrieval over the MNIST handwritten digits.</p>
+            <p class="card__desc">A standard way for every distributor to report how much new generation and load each part of its grid can take. This data feeds the CCIM.</p>
           </a>
         </div>
+
+        <p class="work__more">Older side projects from my software days live on <a class="link" href="https://github.com/abdullahwaseem01" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
     </section>
 
@@ -241,7 +258,7 @@
             <span class="row__year">2024 to 2026</span>
             <span class="row__role">Analyst, Distribution Policy and Compliance</span>
             <span class="row__org">Ontario Energy Board</span>
-            <p class="row__desc">Grid capacity data, DER connection policy and reliability standards.</p>
+            <p class="row__desc">Worked on the Centralized Capacity Information Map, capacity data standards for distributors and DER connection policy.</p>
           </li>
           <li class="row">
             <span class="row__year">2023 to 2024</span>
